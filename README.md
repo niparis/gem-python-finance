@@ -44,7 +44,8 @@ Individual, 40% of the grade. Due dates and submission on Moodle.
 
 ## Cards
 
-Two one-page references. A new section is added every session.
+Three one-page references. A new section is added every session.
 
 - [Python card](python-card.md): what each piece of Python means
 - [Checks card](checks-card.md): how to know a number is right
+- [Spec card](spec-card.md): how to ask AI for code, so it does not guess
