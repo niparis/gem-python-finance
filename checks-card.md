@@ -45,15 +45,15 @@ It grows every session. Before you send a number, pick two or three checks that 
 
 9. **Check the dates: first, last, how many, which order.**
    Dates fail silently: a wrong format gives no error, just wrong answers. Print the first date, the last date and the number of rows, and check they make sense. Also check the order: many exports put the newest day first, and then every return is computed backwards.
-   *In class:* `01/02/2024` read month-first becomes 2 January, so all twelve months land in January. With `dayfirst=True`: 1 January to 1 December, 12 rows. And with newest first, Apple seems to lose 0.055% a day instead of gaining 0.087%.
+   *In class:* `01/02/2024` read month-first becomes 2 January, so all twelve months land in January. With `dayfirst=True`: 1 January to 1 December, 12 rows.
 
-10. **Know your data's units and habits.**
-    Before you use a column, ask: what unit, what period, how many days in a year? Getting this wrong gives a number that looks fine and is wrong.
-    *In class:* annual volatility is `std() * 252 ** 0.5`, because a year has 252 trading days: 28.1% for Apple. With 365 you get 33.8%. And Apple's statement is "in millions": 73,716 means 73.7 billion dollars.
+10. **Know your data's units and conventions, and state the ones you choose.**
+    Before you use a number, ask: what unit, what period, what sign? When you make a choice yourself, write it next to the number. Getting this wrong gives a number that looks fine and is wrong.
+    *In class:* annual volatility uses 252 trading days, not 365 (28.1% against 33.8% for Apple). Apple's statement is "in millions", but its shares are "in thousands": forget it and Apple is worth $0.10 a share. A payment printed `(12,715)` is a negative number. And a beta needs a horizon and a frequency: 1.16 with 5 years of daily returns, 1.06 with 2 years of weekly returns. AI chose one without saying it.
 
 11. **The parts must add up to the total.**
     Most reports print their own totals. Add up your parts and compare. It is the fastest way to catch a wrong row or a wrong column.
-    *In class:* Products 73,716 + Services 28,750 = 102,466, exactly the total in Apple's PDF. A reader that grabbed last year's Services column (24,972) got 98,688, and this check caught it.
+    *In class:* Products 73,716 + Services 28,750 = 102,466, exactly the total in Apple's PDF. A reader that grabbed last year's Services column (24,972) got 98,688, and this check caught it. In the cash flow statement: 29,943 + 5,991 = 35,934, the ending cash.
 
 12. **Two sources must agree.**
     If the same number exists in two places, pull it from both. When they match, you can trust it. When they don't, find out why before you go on.

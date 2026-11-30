@@ -11,7 +11,7 @@ You will open a PowerPoint template with Python, change a number, change a table
 
 **What you need:** variables, lists, loops and f-strings (Session 1), `pd.read_excel` and `.iloc` (Session 3), `pip install` (Session 4). New: the `python-pptx` package and a few text tools, explained below.
 
-**AI:** allowed. Do the two warm-ups (2.1 and 2.4) without AI. In every other cell, add a comment that explains each line in your own words.
+**AI:** allowed. Do the two warm-ups (2.1 and 2.4) without AI. You own every number and every slide you submit: check them, and be ready to say what your code assumes.
 
 ## Setup
 

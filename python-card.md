@@ -92,7 +92,7 @@ def portfolio_vol(weights, vol, corr):
 
 ## Session 3: pandas, through real prices and a PDF
 
-pandas is Excel inside Python: tables with named columns and rows. You loaded five years of real prices, built a risk table, and read numbers out of a PDF.
+pandas is Excel inside Python: tables with named columns and rows. You loaded five years of real prices, computed Apple's beta and cost of equity, read numbers out of Apple's PDF, and valued Apple.
 
 | Python name | You write | What it does | Where you used it |
 |---|---|---|---|
@@ -103,13 +103,15 @@ pandas is Excel inside Python: tables with named columns and rows. You loaded fi
 | **Row by label** | `prices.loc["2026-11-13"]` | One row, picked by its label. | One day, all stocks |
 | **Row by position** | `prices.iloc[0]`, `prices.iloc[-1]` | One row, picked by its position. `0` is the first, `-1` the last. | The first and the last day |
 | **Method** | `prices.pct_change().dropna()` | An action on the table. You can chain them: each one works on the result of the one before. | Daily returns |
-| **Statistic per column** | `returns.std()`, `returns.corr()`, `returns.cov()` | Computes one result for each column at once. | Volatility, correlation, covariance |
-| **Resample** | `prices.resample("YE").last()` | Groups the rows by period (here, year end) and keeps one per period. | Year-by-year returns |
+| **Statistic per column** | `returns.std()`, `returns.corr()`, `returns.cov()`, `returns["SP500"].var()` | Computes one result for each column at once. | Volatility, correlation, covariance, variance |
+| **Resample** | `prices.resample("W-FRI").last()`, `"ME"`, `"YE"` | Groups the rows by period (week ending Friday, month end, year end) and keeps the last of each. | Weekly and monthly betas |
+| **Rows from a date on** | `prices.loc["2024-11-13":]` | Every row from that date to the end. | The last two years |
 | **Rolling window** | `returns.rolling(63).std()` | Looks at the last 63 rows, then slides one day forward, again and again. | How risk changes over time |
 | **Chart** | `rebased.plot()` | Draws one line per column. | The "rebased to 100" chart |
-| **Export** | `vol.to_excel("vol.xlsx")` | Writes the table to an Excel file. | Sending it to the MD |
-| **DataFrame from columns** | `pd.DataFrame({"Volatility": vol, "Beta": beta})` | Builds a table from a dictionary: each key becomes a column. | The risk table |
-| **Sort** | `table.sort_values("Sharpe", ascending=False)` | Orders the rows, here best first. | Ranking by risk-adjusted return |
+| **Export** | `table.to_excel("cost_of_equity.xlsx")` | Writes the table to an Excel file. | Sending it to the MD |
+| **Drop, median** | `beta.drop(["AAPL", "SP500"]).median()` | Removes rows by label (a list), then takes the middle value. | The peers' beta |
+| **DataFrame from columns** | `pd.DataFrame({"Beta": beta, "Cost of equity": cost_of_equity})` | Builds a table from a dictionary: each key becomes a column. | The cost of equity table, the sensitivity table |
+| **Sort** | `table.sort_values("Beta")` | Orders the rows, lowest first (`ascending=False` for highest first). | Ranking by beta |
 | **Round** | `table.round(3)` | A shorter copy of the table, easier to read (0.196 is 19.6%). | A readable table |
 | **Dates, day first** | `pd.read_csv("file.csv", parse_dates=["Date"], dayfirst=True)` | Reads `01/02/2024` as 1 February, the European way. | European dates |
 
@@ -125,6 +127,8 @@ A PDF gives you text, line by line. These tools turn that text into numbers you 
 | **`.replace()`** | `"73,716".replace(",", "")` | Swaps one piece of text for another; here, removes the comma. | Removing commas and `$` |
 | **`int()`** | `int("73716")` | Turns text into a whole number you can calculate with. | A number you can add |
 | **`list.index()`** | `lines.index("Services")` | Finds the position of the first line that matches. | Finding a label |
+| **Function you are given** | `number_after(lines, "Term debt")` | A helper someone wrote: read what it does, then use it. It takes the first number after a label. | Free cash flow, net cash, shares |
+| **`sum()` of a list** | `sum([12350, 78328])` | Adds every value of a list. | Debt printed on two lines |
 
 ### New error
 
