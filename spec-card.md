@@ -35,7 +35,7 @@ A short request to AI can be a one-line spec: what you want (Goal), from which t
    *In class:* "Apple's beta" gave 1.16 (5 years of daily returns, chosen silently). The data provider's 1.06 needed one more line in Constraints: "2 years of weekly returns, Friday close". In the PDF: "the Three Months Ended September 27, 2025 column, USD millions".
 
 5. **Give the exact names of what exists, and say "do not redefine".**
-   AI cannot see your notebook. It invents names, or overwrites yours.
+   Gemini in Colab can read your notebook, but it cannot tell which names matter or which must not change. It invents names, or overwrites yours.
    *In class:* a vague request for the sensitivity table chose its own growth rates (7 columns instead of 4), and one answer replaced `value_per_share` with a function of the same name. The full spec named `betas`, `growths` and `gordon_value`, and the table was right.
 
 6. **The Check line names a cell you already know.**

@@ -172,7 +172,7 @@ You will meet these in AI answers. You can read them; you never have to write th
 | **Default value** | `def max_debt_for(ebitda, ufcf, cover=cover):` | If you call the function without `cover`, it uses this value. The value is read **once**, when the `def` line runs: changing `cover` later changes nothing. | AI's debt model: still 6,070.5 at 2.5x |
 | **DataFrame from a loop in brackets** | `pd.DataFrame({col: [irr(m, e) for m in multiples] for col, e in cases.items()}, index=multiples)` | A table built in one expression: one column per case, one row per multiple. | What the 22.9% rests on |
 
-AI cannot see your notebook: it reuses names you already have (`ebitda`, `rate`, `max_debt`, `irr`, `r`), or makes up numbers for them. Keep your number under another name before you paste AI code (`my_max_debt = max_debt`), and say "do not redefine" in the spec.
+Even when it can read your notebook, AI reuses names you already have (`ebitda`, `rate`, `max_debt`, `irr`, `r`), or makes up numbers for them. Keep your number under another name before you paste AI code (`my_max_debt = max_debt`), and say "do not redefine" in the spec.
 
 ### New errors
 
