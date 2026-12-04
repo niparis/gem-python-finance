@@ -75,4 +75,4 @@ It grows every session. Before you send a number, pick two or three checks that 
 
 16. **Ask what the answer rests on.**
     Every check can pass and the answer can still rest on one guess. Find the inputs nobody controls, move each a little, and say what happens.
-    *In class:* 3G's 22.9% needs EBITDA to almost double after the tariff year and buyers in 2029 to pay today's multiple. One year late: 17.8%. A sale at 8.0x instead of 8.65x: 19.7%.
+    *In class:* 3G's 22.9% needs EBITDA to almost double after the tariff year and buyers in 2029 to pay today's multiple. One year late (the tariff year lasts two years, so less cash repays the debt): 15.1%. A sale at 8.0x instead of 8.65x: 19.7%.
