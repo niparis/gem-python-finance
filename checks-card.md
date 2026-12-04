@@ -62,17 +62,17 @@ It grows every session. Before you send a number, pick two or three checks that 
 ## Session 4
 
 13. **A solver gives you one answer. Ask if there are others.**
-    A solver stops at the first answer it finds, and does not tell you about the others. Plot the function, or try a different starting range.
+    A solver stops at the answer inside its bracket, or nearest to where it starts, and does not tell you about the others. Plot the function, or ask for all the answers.
     *In class:* the mine (pay 17,000, earn 16,000 a year for four years, then pay 52,000 to clean up) has two IRRs, 6.77% and 65.4%. `npf.irr` shows only the first, with no warning. When cash flows change sign more than once, decide with the NPV instead: +604 at 8%, so invest.
 
-14. **Read the solver's status, not just its number.**
-    Every solver reports whether it worked. If you only read the number, you can present a failure as a result.
-    *In class:* `minimize` with no rule that weights sum to 1 answers 0 / 0 / 0 with 0% risk: "invest nothing". `result.success` says False.
+14. **At the answer, read every number the answer moves.**
+    "Put the answer back in" only proves the code agrees with itself. When a solver moves one input, look at everything else that changed with it.
+    *In class:* AI said 3G could pay up to $70.64 a share and still make 20%, and its IRR at $70.64 was exactly 20%. But at that price its code paid 9.7x EBITDA and also sold Skechers at 9.7x in 2029: the exit value rose with the price. Selling at today's 8.65x, $70.64 gives 15.8%. Asked "what moves when the solver moves the price?", AI found it itself: you can ask AI this check too.
 
-15. **Solve a small version by hand.**
-    Shrink the problem until you can do it on paper or with Excel's Goal Seek, then check the code gives the same answer. Then come back to the full problem.
-    *In class:* debt capacity with year 1 only: 15.75 / (1.25 x (1/5 + 7%)) = 46.67, the same as `brentq`. But the covenant applies every year: with a bad year 2, the right answer drops to 38.76.
+15. **Solve a small version by hand, and check every year, not only the first.**
+    Shrink the problem until you can do it on paper or with Excel's Goal Seek, then check the code gives the same answer. Then make sure the check covers the whole problem, and test where two methods could differ: a downturn, a changed input.
+    *In class:* 2025 binds, so the most the banks can lend is 947 / (2.0 x 7.8%) = 6,070.5, the same as `brentq`, and the same as AI's one-line answer, which kept the debt flat. With a tariff downturn in 2026, AI's method says 5,380, and 2026 falls to 1.90x. Checking every year on the real debt path with `min` gives 5,116. AI's model from your spec gave the right plan and downturn, but one answer still said 6,070.5 at a 2.5x covenant: only the check that changed `cover` found it.
 
-16. **Ask: would I believe this if a colleague showed me?**
-    Every check can pass and the answer can still be useless. An optimizer leans hardest on your weakest input, so step back and ask if the result makes sense.
-    *In class:* the best risk-adjusted mix of the five mega-caps puts 83% in Apple, only because Apple did best over the last five years. Past returns are not a forecast.
+16. **Ask what the answer rests on.**
+    Every check can pass and the answer can still rest on one guess. Find the inputs nobody controls, move each a little, and say what happens.
+    *In class:* 3G's 22.9% needs EBITDA to almost double after the tariff year and buyers in 2029 to pay today's multiple. One year late: 17.8%. A sale at 8.0x instead of 8.65x: 19.7%.

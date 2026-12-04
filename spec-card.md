@@ -41,3 +41,13 @@ A short request to AI can be a one-line spec: what you want (Goal), from which t
 6. **The Check line names a cell you already know.**
    Labels change from one AI answer to the next; numbers you computed do not.
    *In class:* the sensitivity table must be 6 x 4, and its first row, third column must equal step 2's $98.09.
+
+## Session 4
+
+7. **When you solve for one input, say what stays fixed.**
+   A solver moves one number. Everything you tied to it moves too, unless the spec says it stays put.
+   *In class:* "exit at the entry multiple" was right at $63. Asked for the highest price for a 20% return, AI kept that rule, so the exit value rose with the price: $70.64. One more line in Constraints, "the exit multiple stays at `entry_multiple` x 2029 EBITDA, whatever price you try", gave $65.78.
+
+8. **Read the assumptions AI lists, and test the one that matters.**
+   AI often writes its assumptions under the code. Read them, find what is missing, then move the one with the most weight and see what happens.
+   *In class:* your request for 3G's return did not say how 3G sells: AI chose the entry multiple and listed it. When a colleague wrote "exit at the entry multiple" into the request, neither AI answer listed it: AI lists what it chose, not what you gave it. The heaviest assumption is that exit multiple: selling at 8.0x instead of 8.65x takes 22.9% to 19.7%.

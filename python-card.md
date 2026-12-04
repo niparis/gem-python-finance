@@ -144,25 +144,40 @@ The one new idea: **a function can be an input to another function.** You hand o
 
 | Python name | You write | What it does | Where you used it |
 |---|---|---|---|
-| **Import from a module** | `from scipy.optimize import brentq, minimize` | Takes just two tools from the SciPy toolbox. | The solvers |
+| **Package install** | `!pip install numpy-financial`, then `import numpy_financial as npf` | Adds a toolbox Colab doesn't have yet. | `npf` |
+| **Financial functions** | `npf.irr(cf)`, `npf.npv(0.08, cf)`, `npf.mirr(cf, 0.08, 0.08)` | Excel's IRR, NPV (first cash flow today) and MIRR, in Python. | A second opinion |
+| **Import from a module** | `from scipy.optimize import brentq` | Takes just one tool from the SciPy toolbox. | The solver |
+| **Slice** | `cash_flows[1:]` | The list without its first item. | Years 1 to 4, after year 0 |
 | **Function of the unknown** | `def npv_at(r): return cash_flows[0] + discount(cash_flows[1:], r)` | A function whose only input is the thing you are looking for. | The question you ask the solver |
 | **Function as an input** | `brentq(npv_at, 0, 1)` | No brackets after `npv_at`: you pass the function itself, not its result. | The IRR |
-| **Bracket** | the `0, 1` in `brentq(npv_at, 0, 1)` | Where to search, between two values. The function must change sign (+ to -) between them. | Between 0% and 100% |
+| **Bracket** | the `0, 1` in `brentq(npv_at, 0, 1)` | Where to search, between two values. The function must change sign (+ to -) between them, and the ends must make sense for the finance. | Between 0% and 100%; a debt between 2,000 and 20,000 |
 | **Bisection** | `for step in range(30): mid = (low + high) / 2 ...` | Cut the search range in half, keep the half where the answer is, repeat. | Goal Seek by hand |
-| **Gap function** | `def gap(debt): return min(dscr(debt)) - covenant` | A function that is exactly 0 at the answer you want. | The covenant |
-| **Change an input, re-run** | `covenant = 1.5`, then `brentq(gap, 1, 500)` again | A function reads a variable's value when it runs, so changing the variable changes the answer. | A stricter covenant |
-| **`min()`** | `min(dscr(debt))` | The smallest value: here, the worst year. | "1.25x in every year" |
-| **Array of years** | `np.arange(1, 6)` | 1, 2, 3, 4, 5. Stops before the second number. | One value per year, all at once |
-| **`minimize`** | `minimize(port_vol, w0, bounds=..., constraints=...)` | Finds the inputs that make a function as small as possible. | The least risky mix |
-| **Starting point** | `w0 = np.array([1/3, 1/3, 1/3])` | Where the solver starts looking. | Equal weights |
-| **Bounds** | `bounds=[(0, 1)] * 3` | Each weight must stay between 0 and 1. (`* 3` repeats the list, Session 2.) | No short selling |
-| **Constraint dictionary** | `{"type": "eq", "fun": fully_invested}` | A rule the answer must meet: `fully_invested(w)` must equal 0. | Weights sum to 1 |
-| **Result** | `result.x`, `result.fun`, `result.success` | The answer, the value at the answer, and whether it worked. Always read `.success`. | Weights, volatility, status |
-| **Package install** | `!pip install numpy-financial` | Adds a toolbox Colab doesn't have yet. | `npf` |
-| **Financial functions** | `npf.irr(cf)`, `npf.mirr(cf, 0.08, 0.08)` | Excel's IRR and MIRR, in Python. | A second opinion |
+| **Guard** | `if abs(npv_at(irr)) > 1e-6: raise ValueError("...")` | Put the answer back in; stop with your own message if it is wrong. | NPV at the IRR = 0 |
+| **Read a table into arrays** | `plan = pd.read_csv(...)`, `plan["ebitda"].values.astype(float)` | One column as an array of decimals, one value per year. | Skechers' plan |
+| **A loop that builds a list** | `balances.append(debt)` inside `for cash in ufcf:`, then `np.array(balances)` | One value per year, each from the year before. | The debt path |
+| **Gap function** | `def gap(debt): return min(coverage(debt)) - cover` | A function that is exactly 0 at the answer you want. | The covenant |
+| **`min()`** | `min(coverage(debt))` | The smallest value: here, the worst year. | "2.0x in every year" |
+| **Change an input, re-run** | `ebitda, ufcf = down_ebitda, down_ufcf`, then `brentq(gap, 2000, 20000)` again | A function reads a variable's value when it runs, so changing the variable changes the answer. Put it back afterwards. | The tariff downturn; the check of AI's model (2.5x, 9%) |
+| **Copy before you change** | `plan_ebitda = ebitda.copy()` | A separate array: changing the copy leaves the original alone. | The tariff downturn |
 
-### New error
+### Read, from AI code
+
+You will meet these in AI answers. You can read them; you never have to write them.
+
+| Python name | AI writes | It means | Where you met it |
+|---|---|---|---|
+| **`lambda`** | `brentq(lambda x: irr(x) - 0.20, 45, 200)` | A function in one line, without `def` and without a name. Same as `def f(x): return irr(x) - 0.20`. | The price for 20% |
+| **`np.roots`** | `np.roots(cf[::-1])` | All the roots of a polynomial at once. `[::-1]` reverses the list. | All the IRRs of the mine |
+| **Dates** | `date(2025, 9, 12)`, `(d1 - d0).days` | A calendar date, and the number of days between two dates. | XIRR: 1,571 days, not 5 years |
+| **Default value** | `def max_debt_for(ebitda, ufcf, cover=cover):` | If you call the function without `cover`, it uses this value. The value is read **once**, when the `def` line runs: changing `cover` later changes nothing. | AI's debt model: still 6,070.5 at 2.5x |
+| **DataFrame from a loop in brackets** | `pd.DataFrame({col: [irr(m, e) for m in multiples] for col, e in cases.items()}, index=multiples)` | A table built in one expression: one column per case, one row per multiple. | What the 22.9% rests on |
+
+AI cannot see your notebook: it reuses names you already have (`ebitda`, `rate`, `max_debt`, `irr`, `r`), or makes up numbers for them. Keep your number under another name before you paste AI code (`my_max_debt = max_debt`), and say "do not redefine" in the spec.
+
+### New errors
 
 | Error type | What it means | Example |
 |---|---|---|
-| `ValueError: f(a) and f(b) must have different signs` | The function has the same sign at both ends of your bracket, so there is no zero to find between them. Widen or move the bracket. | `brentq(npv_at, 0.10, 0.50)`: the NPV is negative at 10% and at 50% |
+| `ValueError: f(a) and f(b) must have different signs` | The function has the same sign at both ends of your bracket, so there is no zero to find between them. Move the bracket. | `brentq(npv_at, 0.10, 0.50)`: the NPV is negative at 10% and at 50% |
+| `ValueError: The truth value of an array with more than one element is ambiguous` | Python needs one True or False, and got an array. | `gap` returned five ratios: `min` is missing |
+| `TypeError: 'numpy.float64' object is not callable` | You ran the function and handed over its result, a number. | `brentq(gap(5000), 2000, 20000)`: write `gap`, no brackets |
