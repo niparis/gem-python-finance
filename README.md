@@ -36,11 +36,10 @@ Data files are in `data/`. The notebooks load them directly from this repo.
 
 Individual, 40% of the grade. Due dates and submission on Moodle.
 
-| Homework | After | Instructions |
+| Homework | After | Notebook |
 |---|---|---|
-| 1 | Session 3 | [Update ten pitchbooks with Python](homework/homework-1.md) |
-| 2 | Session 4 | [What is the option to expand worth?](homework/homework-2.md) |
-| 3 | The first projects | [Is Apple's EPS growth real?](homework/homework-3.md) |
+| 1 | Session 4, due in January | Your company: [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niparis/gem-python-finance/blob/main/homework/your_company.ipynb) Your company is on Moodle. |
+| 2 | The first projects | Details later. |
 
 ## Cards
 

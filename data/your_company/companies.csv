@@ -1,0 +1,21 @@
+ticker,name,sector,fiscal_year_ends_in,cik,sec_filings
+DECK,Deckers Brands,Footwear,March,910521,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=910521&type=10-K
+LEVI,Levi Strauss,Apparel,November,94845,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=94845&type=10-K
+CPB,Campbell's,Food,August,16732,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=16732&type=10-K
+HRL,Hormel Foods,Food,October,48465,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=48465&type=10-K
+POST,Post Holdings,Food,September,1530950,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1530950&type=10-K
+SNA,Snap-on,Tools,January,91440,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=91440&type=10-K
+LECO,Lincoln Electric,Industrial machinery,December,59527,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=59527&type=10-K
+MAS,Masco,Building products,December,62996,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=62996&type=10-K
+LII,Lennox,Building products,December,1069202,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1069202&type=10-K
+ALLE,Allegion,Building products,December,1579241,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1579241&type=10-K
+MAT,Mattel,Toys,December,63276,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=63276&type=10-K
+YETI,YETI,Consumer products,January,1670592,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670592&type=10-K
+DRI,Darden Restaurants,Restaurants,May,940944,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=940944&type=10-K
+DCI,Donaldson,Industrial machinery,July,29644,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=29644&type=10-K
+BJ,BJ's Wholesale Club,Retail,January,1531152,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1531152&type=10-K
+ULTA,Ulta Beauty,Retail,January,1403568,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1403568&type=10-K
+BAH,Booz Allen Hamilton,Services,March,1443646,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1443646&type=10-K
+LDOS,Leidos,Services,January,1336920,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1336920&type=10-K
+BR,Broadridge Financial Solutions,Services,June,1383312,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1383312&type=10-K
+DGX,Quest Diagnostics,Health care services,December,1022079,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1022079&type=10-K
